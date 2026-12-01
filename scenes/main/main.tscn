@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://i5usuq12jnv3" path="res://scripts/ui/bracket/bracket_ui.gd" id="7_yyfjg"]
 [ext_resource type="Texture2D" uid="uid://clp6iuc2a326u" path="res://assets/sprites/bracket.png" id="8_a8run"]
 [ext_resource type="Script" uid="uid://dtx545tdlxycf" path="res://scripts/ui/match/match_ui.gd" id="8_b1x3f"]
+[ext_resource type="Texture2D" uid="uid://bf31knvkeeyxf" path="res://assets/icon/icon.svg" id="9_ouso4"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
 colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
@@ -126,6 +127,14 @@ offset_right = 50.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "New Run"
+
+[node name="PlayerIcon" type="TextureRect" parent="BracketUI" unique_id=1389734890]
+offset_left = 81.99999
+offset_top = 278.99997
+offset_right = 210.0
+offset_bottom = 406.99997
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_ouso4")
 
 [node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
 unique_name_in_owner = true

@@ -7,6 +7,7 @@ extends GameState
 func enter() -> void:
 	bracket_ui.update_bracket_ui()
 	bracket_ui.show()
+	bracket_ui.play_icon_movement()
 	pause_menu.pausable = true
 
 
