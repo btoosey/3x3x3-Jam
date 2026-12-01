@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b4au8pmkhwese" path="res://scripts/state_machines/game_state_machine/game_states/main_menu_state.gd" id="2_iuonh"]
 [ext_resource type="Script" uid="uid://dcfr33b6je7d4" path="res://scripts/ui/main_menu/main_menu.gd" id="2_l3cfh"]
 [ext_resource type="Script" uid="uid://ss022f3gt6p5" path="res://scripts/state_machines/game_state_machine/game_states/play_state.gd" id="4_6q06x"]
+[ext_resource type="Script" uid="uid://d4myw45mgeu72" path="res://scripts/state_machines/game_state_machine/game_states/bracket_state.gd" id="4_hujxm"]
 [ext_resource type="Script" uid="uid://b2j0u8g8idf04" path="res://scripts/ui/pause_menu/pause_menu.gd" id="6_ow5a4"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
@@ -25,9 +26,13 @@ initial_state = NodePath("MainMenuState")
 [node name="MainMenuState" type="Node" parent="GameStateMachine" unique_id=1305074334]
 script = ExtResource("2_iuonh")
 
+[node name="BracketState" type="Node" parent="GameStateMachine" unique_id=1547782127]
+script = ExtResource("4_hujxm")
+state = 1
+
 [node name="PlayState" type="Node" parent="GameStateMachine" unique_id=20328421]
 script = ExtResource("4_6q06x")
-state = 1
+state = 2
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=665115972]
 unique_name_in_owner = true
