@@ -5,7 +5,12 @@
 [ext_resource type="Script" uid="uid://b4au8pmkhwese" path="res://scripts/state_machines/game_state_machine/game_states/main_menu_state.gd" id="2_iuonh"]
 [ext_resource type="Script" uid="uid://dcfr33b6je7d4" path="res://scripts/ui/main_menu/main_menu.gd" id="2_l3cfh"]
 [ext_resource type="Script" uid="uid://ss022f3gt6p5" path="res://scripts/state_machines/game_state_machine/game_states/play_state.gd" id="4_6q06x"]
+[ext_resource type="Script" uid="uid://d4myw45mgeu72" path="res://scripts/state_machines/game_state_machine/game_states/bracket_state.gd" id="4_hujxm"]
 [ext_resource type="Script" uid="uid://b2j0u8g8idf04" path="res://scripts/ui/pause_menu/pause_menu.gd" id="6_ow5a4"]
+[ext_resource type="Script" uid="uid://i5usuq12jnv3" path="res://scripts/ui/bracket/bracket_ui.gd" id="7_yyfjg"]
+[ext_resource type="Texture2D" uid="uid://clp6iuc2a326u" path="res://assets/sprites/bracket.png" id="8_a8run"]
+[ext_resource type="Script" uid="uid://dtx545tdlxycf" path="res://scripts/ui/match/match_ui.gd" id="8_b1x3f"]
+[ext_resource type="Texture2D" uid="uid://bf31knvkeeyxf" path="res://assets/icon/icon.svg" id="9_ouso4"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
 colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
@@ -25,9 +30,13 @@ initial_state = NodePath("MainMenuState")
 [node name="MainMenuState" type="Node" parent="GameStateMachine" unique_id=1305074334]
 script = ExtResource("2_iuonh")
 
+[node name="BracketState" type="Node" parent="GameStateMachine" unique_id=1547782127]
+script = ExtResource("4_hujxm")
+state = 1
+
 [node name="PlayState" type="Node" parent="GameStateMachine" unique_id=20328421]
 script = ExtResource("4_6q06x")
-state = 1
+state = 2
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=665115972]
 unique_name_in_owner = true
@@ -78,6 +87,79 @@ text = "Start Game"
 [node name="Settings" type="Button" parent="MainMenu/MainMenuButtons" unique_id=2146701926]
 layout_mode = 2
 text = "Settings"
+
+[node name="BracketUI" type="CanvasLayer" parent="." unique_id=1245090030]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("7_yyfjg")
+
+[node name="TextureRect" type="TextureRect" parent="BracketUI" unique_id=1488565973]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("8_a8run")
+
+[node name="Round" type="Label" parent="BracketUI" unique_id=995814637]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NextRound" type="Button" parent="BracketUI" unique_id=1923508804]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -31.0
+offset_right = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Next Round"
+
+[node name="NewRun" type="Button" parent="BracketUI" unique_id=113510435]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -31.0
+offset_right = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "New Run"
+
+[node name="PlayerIcon" type="TextureRect" parent="BracketUI" unique_id=1389734890]
+offset_left = 81.99999
+offset_top = 278.99997
+offset_right = 210.0
+offset_bottom = 406.99997
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_ouso4")
+
+[node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("8_b1x3f")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MatchUI" unique_id=785949169]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -43.0
+offset_top = -40.0
+offset_right = 43.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="MatchUI/HBoxContainer" unique_id=694440401]
+layout_mode = 2
+text = "Win"
+
+[node name="Button2" type="Button" parent="MatchUI/HBoxContainer" unique_id=243593369]
+layout_mode = 2
+text = "Lose"
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1506977136]
 unique_name_in_owner = true
@@ -167,6 +249,10 @@ step = 0.001
 value = 1.0
 
 [connection signal="pressed" from="MainMenu/MainMenuButtons/StartGame" to="MainMenu" method="_on_start_game_pressed"]
+[connection signal="pressed" from="BracketUI/NextRound" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/NewRun" to="BracketUI" method="_on_new_run_pressed"]
+[connection signal="pressed" from="MatchUI/HBoxContainer/Button" to="MatchUI" method="_on_button_pressed"]
+[connection signal="pressed" from="MatchUI/HBoxContainer/Button2" to="MatchUI" method="_on_button_2_pressed"]
 [connection signal="pressed" from="PauseMenu/VBoxContainer/ResumeButton" to="PauseMenu" method="_on_resume_button_pressed"]
 [connection signal="value_changed" from="PauseMenu/VBoxContainer/AudioSliders/MasterSlider/MasterSlider" to="PauseMenu" method="_on_master_slider_value_changed"]
 [connection signal="value_changed" from="PauseMenu/VBoxContainer/AudioSliders/MusicSlider/MusicSlider" to="PauseMenu" method="_on_music_slider_value_changed"]

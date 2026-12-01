@@ -4,7 +4,7 @@ extends Node
 @warning_ignore("unused_signal")
 signal transition_requested(from: GameState, to: State)
 
-enum State {MAIN_MENU, PLAY}
+enum State {MAIN_MENU, BRACKET, PLAY}
 
 @export var state: State
 

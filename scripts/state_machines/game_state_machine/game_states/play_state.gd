@@ -1,7 +1,11 @@
 extends GameState
 
-@onready var pause_menu: CanvasLayer = %PauseMenu
+@onready var match_ui: CanvasLayer = %MatchUI
 
 
 func enter() -> void:
-	pause_menu.pausable = true
+	match_ui.show()
+
+
+func exit() -> void:
+	match_ui.hide()
