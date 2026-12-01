@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://d4myw45mgeu72" path="res://scripts/state_machines/game_state_machine/game_states/bracket_state.gd" id="4_hujxm"]
 [ext_resource type="Script" uid="uid://b2j0u8g8idf04" path="res://scripts/ui/pause_menu/pause_menu.gd" id="6_ow5a4"]
 [ext_resource type="Script" uid="uid://i5usuq12jnv3" path="res://scripts/ui/bracket/bracket_ui.gd" id="7_yyfjg"]
+[ext_resource type="Texture2D" uid="uid://clp6iuc2a326u" path="res://assets/sprites/bracket.png" id="8_a8run"]
 [ext_resource type="Script" uid="uid://dtx545tdlxycf" path="res://scripts/ui/match/match_ui.gd" id="8_b1x3f"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
@@ -88,7 +89,13 @@ text = "Settings"
 
 [node name="BracketUI" type="CanvasLayer" parent="." unique_id=1245090030]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("7_yyfjg")
+
+[node name="TextureRect" type="TextureRect" parent="BracketUI" unique_id=1488565973]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("8_a8run")
 
 [node name="Round" type="Label" parent="BracketUI" unique_id=995814637]
 offset_right = 40.0
