@@ -198,6 +198,19 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "3"
 
+[node name="You" type="Label" parent="MatchUI" unique_id=1352104349]
+offset_left = 41.0
+offset_top = 41.0
+offset_right = 81.0
+offset_bottom = 64.0
+text = "YOU"
+
+[node name="OpponentName" type="Label" parent="MatchUI" unique_id=958520170]
+offset_left = 502.0
+offset_top = 293.0
+offset_right = 542.0
+offset_bottom = 316.0
+
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1506977136]
 unique_name_in_owner = true
 process_mode = 3

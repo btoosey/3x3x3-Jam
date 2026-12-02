@@ -6,6 +6,7 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var rps_choices: HBoxContainer = $RPSChoices
 @onready var countdown: Label = $Countdown
 @onready var bracket_ui: CanvasLayer = %BracketUI
+@onready var opponent_name: Label = $OpponentName
 
 var player_choice: choice
 var player_last_choice: choice
@@ -17,6 +18,7 @@ func reset_match() -> void:
 	score = 0
 	score_modifier = 1
 	rps_choices.show()
+	opponent_name.text = bracket_ui.current_opponent.opponent_name
 
 
 func win_match() -> void:
