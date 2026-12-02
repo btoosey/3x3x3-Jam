@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="My Game Jam Template"
+config/name="3x3x3 Jam"
 run/main_scene="uid://o68vvm5373p4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icon/icon.svg"

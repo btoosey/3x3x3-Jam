@@ -161,6 +161,37 @@ text = "Win"
 layout_mode = 2
 text = "Lose"
 
+[node name="RPSChoices" type="HBoxContainer" parent="MatchUI" unique_id=414603922]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Rock" type="Button" parent="MatchUI/RPSChoices" unique_id=1986803926]
+layout_mode = 2
+text = "Rock"
+
+[node name="Paper" type="Button" parent="MatchUI/RPSChoices" unique_id=264273540]
+layout_mode = 2
+text = "Paper"
+
+[node name="Scissors" type="Button" parent="MatchUI/RPSChoices" unique_id=1222891195]
+layout_mode = 2
+text = "Scissors"
+
+[node name="Countdown" type="Label" parent="MatchUI" unique_id=2071726339]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "3"
+
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1506977136]
 unique_name_in_owner = true
 process_mode = 3
@@ -253,6 +284,9 @@ value = 1.0
 [connection signal="pressed" from="BracketUI/NewRun" to="BracketUI" method="_on_new_run_pressed"]
 [connection signal="pressed" from="MatchUI/HBoxContainer/Button" to="MatchUI" method="_on_button_pressed"]
 [connection signal="pressed" from="MatchUI/HBoxContainer/Button2" to="MatchUI" method="_on_button_2_pressed"]
+[connection signal="pressed" from="MatchUI/RPSChoices/Rock" to="MatchUI" method="_on_rock_pressed"]
+[connection signal="pressed" from="MatchUI/RPSChoices/Paper" to="MatchUI" method="_on_paper_pressed"]
+[connection signal="pressed" from="MatchUI/RPSChoices/Scissors" to="MatchUI" method="_on_scissors_pressed"]
 [connection signal="pressed" from="PauseMenu/VBoxContainer/ResumeButton" to="PauseMenu" method="_on_resume_button_pressed"]
 [connection signal="value_changed" from="PauseMenu/VBoxContainer/AudioSliders/MasterSlider/MasterSlider" to="PauseMenu" method="_on_master_slider_value_changed"]
 [connection signal="value_changed" from="PauseMenu/VBoxContainer/AudioSliders/MusicSlider/MusicSlider" to="PauseMenu" method="_on_music_slider_value_changed"]
