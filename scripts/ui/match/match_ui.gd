@@ -5,9 +5,10 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
 @onready var rps_choices: HBoxContainer = $RPSChoices
 @onready var countdown: Label = $Countdown
+@onready var bracket_ui: CanvasLayer = %BracketUI
 
 var player_choice: choice
-var opponent_choice: int = 1
+var player_last_choice: choice
 var score: int = 0
 var score_modifier: int = 1
 
@@ -98,8 +99,8 @@ func setup_next_round() -> void:
 
 
 func is_draw() -> bool:
-	return player_choice == opponent_choice
+	return player_choice == bracket_ui.current_opponent.choice
 
 
 func player_won() -> bool:
-	return player_choice == opponent_choice + 1 or (player_choice == 0 and opponent_choice == 2)
+	return player_choice == bracket_ui.current_opponent.choice + 1 or (player_choice == 0 and bracket_ui.current_opponent.choice == 2)
