@@ -68,7 +68,6 @@ func start_round_countdown(p_choice: choice) -> void:
 func arm_wrestle_turn() -> void:
 	determine_opponent_choice()
 	if is_draw():
-		print("draw")
 		if bracket_ui.current_opponent.name == "Cheat":
 			change_score(-1)
 			score_modifier = 1
@@ -76,11 +75,9 @@ func arm_wrestle_turn() -> void:
 			score_modifier += 1
 			setup_next_round()
 	elif player_won():
-		print("win")
 		change_score(1)
 		score_modifier = 1
 	else:
-		print("lose")
 		change_score(-1)
 		score_modifier = 1
 
@@ -110,10 +107,7 @@ func determine_opponent_choice() -> void:
 					pick_random()
 
 
-
-
 func pick_random() -> void:
-	print("random_pick")
 	opponent_choice = choice.values()[randi_range(0, 2)]
 
 

@@ -149,26 +149,6 @@ unique_name_in_owner = true
 visible = false
 script = ExtResource("8_b1x3f")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MatchUI" unique_id=785949169]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -43.0
-offset_top = -40.0
-offset_right = 43.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Button" type="Button" parent="MatchUI/HBoxContainer" unique_id=694440401]
-layout_mode = 2
-text = "Win"
-
-[node name="Button2" type="Button" parent="MatchUI/HBoxContainer" unique_id=243593369]
-layout_mode = 2
-text = "Lose"
-
 [node name="RPSChoices" type="HBoxContainer" parent="MatchUI" unique_id=414603922]
 offset_right = 40.0
 offset_bottom = 40.0
@@ -303,8 +283,6 @@ value = 1.0
 [connection signal="pressed" from="MainMenu/MainMenuButtons/StartGame" to="MainMenu" method="_on_start_game_pressed"]
 [connection signal="pressed" from="BracketUI/NextRound" to="BracketUI" method="_on_button_pressed"]
 [connection signal="pressed" from="BracketUI/NewRun" to="BracketUI" method="_on_new_run_pressed"]
-[connection signal="pressed" from="MatchUI/HBoxContainer/Button" to="MatchUI" method="_on_button_pressed"]
-[connection signal="pressed" from="MatchUI/HBoxContainer/Button2" to="MatchUI" method="_on_button_2_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Rock" to="MatchUI" method="_on_rock_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Paper" to="MatchUI" method="_on_paper_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Scissors" to="MatchUI" method="_on_scissors_pressed"]
