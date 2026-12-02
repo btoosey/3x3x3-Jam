@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_rgxx5")
-opponent_name = "The Stonemason"
+name = "Mason"
 choice = 0
 metadata/_custom_type_script = "uid://oq2mgkw6yhi1"

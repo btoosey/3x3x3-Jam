@@ -16,6 +16,8 @@
 [ext_resource type="Resource" uid="uid://qnf3foipbcgi" path="res://data/opponents/the_cyclist.tres" id="10_ou6is"]
 [ext_resource type="Resource" uid="uid://svnt68dxyoa7" path="res://data/opponents/the_seamstress.tres" id="11_necax"]
 [ext_resource type="Resource" uid="uid://jrse3ennyojr" path="res://data/opponents/the_stonemason.tres" id="12_r4lks"]
+[ext_resource type="Resource" uid="uid://dnphgi6ylykxj" path="res://data/opponents/the_clown.tres" id="13_ou6is"]
+[ext_resource type="Resource" uid="uid://cjiujwcgh48pe" path="res://data/opponents/the_glazier.tres" id="14_necax"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
 colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
@@ -97,7 +99,7 @@ text = "Settings"
 unique_name_in_owner = true
 visible = false
 script = ExtResource("7_yyfjg")
-opponents = Array[ExtResource("8_hxu8e")]([ExtResource("9_nvumn"), ExtResource("10_ou6is"), ExtResource("11_necax"), ExtResource("12_r4lks")])
+opponents = Array[ExtResource("8_hxu8e")]([ExtResource("9_nvumn"), ExtResource("10_ou6is"), ExtResource("11_necax"), ExtResource("12_r4lks"), ExtResource("13_ou6is"), ExtResource("14_necax")])
 
 [node name="TextureRect" type="TextureRect" parent="BracketUI" unique_id=1488565973]
 offset_right = 640.0

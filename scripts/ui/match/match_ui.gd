@@ -9,7 +9,8 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var opponent_name: Label = $OpponentName
 
 var player_choice: choice
-var player_last_choice: choice
+var player_last_choice = null
+var opponent_choice = null
 var score: int = 0
 var score_modifier: int = 1
 
@@ -18,7 +19,7 @@ func reset_match() -> void:
 	score = 0
 	score_modifier = 1
 	rps_choices.show()
-	opponent_name.text = bracket_ui.current_opponent.opponent_name
+	opponent_name.text = bracket_ui.current_opponent.name
 
 
 func win_match() -> void:
@@ -34,22 +35,22 @@ func lose_match() -> void:
 func _on_rock_pressed() -> void:
 	player_choice = choice.ROCK
 	rps_choices.hide()
-	start_round_countdown()
+	start_round_countdown(player_choice)
 
 
 func _on_paper_pressed() -> void:
 	player_choice = choice.PAPER
 	rps_choices.hide()
-	start_round_countdown()
+	start_round_countdown(player_choice)
 
 
 func _on_scissors_pressed() -> void:
 	player_choice = choice.SCISSORS
 	rps_choices.hide()
-	start_round_countdown()
+	start_round_countdown(player_choice)
 
 
-func start_round_countdown() -> void:
+func start_round_countdown(p_choice: choice) -> void:
 	countdown.text = "3"
 	countdown.show()
 	await get_tree().create_timer(0.6).timeout
@@ -61,13 +62,19 @@ func start_round_countdown() -> void:
 	countdown.text = "Knockout!"
 	await get_tree().create_timer(0.6).timeout
 	countdown.hide()
+	player_last_choice = p_choice
 
 
 func arm_wrestle_turn() -> void:
+	determine_opponent_choice()
 	if is_draw():
 		print("draw")
-		score_modifier += 1
-		setup_next_round()
+		if bracket_ui.current_opponent.name == "Cheat":
+			change_score(-1)
+			score_modifier = 1
+		else:
+			score_modifier += 1
+			setup_next_round()
 	elif player_won():
 		print("win")
 		change_score(1)
@@ -76,6 +83,38 @@ func arm_wrestle_turn() -> void:
 		print("lose")
 		change_score(-1)
 		score_modifier = 1
+
+
+func determine_opponent_choice() -> void:
+	if not bracket_ui.current_opponent.choice == -1:
+		opponent_choice = bracket_ui.current_opponent.choice
+	else:
+		var opponent: OpponentStats = bracket_ui.current_opponent
+		match opponent.name:
+			"Cyclist":
+				if opponent_choice == null:
+					pick_random()
+				else:
+					if opponent_choice == 2:
+						opponent_choice = 0
+					else:
+						opponent_choice += 1
+			"Clown":
+				pick_random()
+			"Glazier":
+				if player_last_choice == null:
+					pick_random()
+				else:
+					opponent_choice = player_last_choice
+			"Cheat":
+					pick_random()
+
+
+
+
+func pick_random() -> void:
+	print("random_pick")
+	opponent_choice = choice.values()[randi_range(0, 2)]
 
 
 func change_score(value: int) -> void:
@@ -101,8 +140,8 @@ func setup_next_round() -> void:
 
 
 func is_draw() -> bool:
-	return player_choice == bracket_ui.current_opponent.choice
+	return player_choice == opponent_choice
 
 
 func player_won() -> bool:
-	return player_choice == bracket_ui.current_opponent.choice + 1 or (player_choice == 0 and bracket_ui.current_opponent.choice == 2)
+	return player_choice == opponent_choice + 1 or (player_choice == 0 and opponent_choice == 2)

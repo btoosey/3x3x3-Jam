@@ -8,6 +8,8 @@ extends CanvasLayer
 @onready var new_run: Button = $NewRun
 @onready var player_icon: TextureRect = $PlayerIcon
 
+const THE_CHEAT = preload("uid://begscl56ix4kt")
+
 const bracket_icon_positions: Dictionary = {
 	0: Vector2(90,230),
 	1: Vector2(120, 200),
@@ -55,7 +57,7 @@ func reset_bracket() -> void:
 func decide_opponent_order() -> void:
 	potential_opponents = opponents.duplicate()
 	potential_opponents.shuffle()
-	print(potential_opponents)
+	potential_opponents.insert(2, THE_CHEAT)
 
 
 func play_icon_movement() -> void:
