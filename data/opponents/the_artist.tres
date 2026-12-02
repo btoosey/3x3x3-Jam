@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="OpponentStats" format=3 uid="uid://cqup0mb8xxj7y"]
+
+[ext_resource type="Script" uid="uid://oq2mgkw6yhi1" path="res://data/opponents/opponent_stats.gd" id="1_3do3r"]
+
+[resource]
+script = ExtResource("1_3do3r")
+name = "Artist"
+choice = 1
+metadata/_custom_type_script = "uid://oq2mgkw6yhi1"

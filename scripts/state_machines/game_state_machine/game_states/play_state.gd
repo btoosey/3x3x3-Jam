@@ -4,6 +4,7 @@ extends GameState
 
 
 func enter() -> void:
+	match_ui.reset_match()
 	match_ui.show()
 
 
