@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://drovy01mrw0u4" path="res://assets/rps/icons/scissors.png" id="21_0bhws"]
 [ext_resource type="Texture2D" uid="uid://dj6q05osm6cfv" path="res://assets/rps/hands/rock.png" id="21_p8abn"]
 [ext_resource type="Texture2D" uid="uid://le4g2s6u2mlb" path="res://assets/rps/icons/paper_hovered.png" id="22_i7in8"]
+[ext_resource type="Texture2D" uid="uid://casvpv0xxds4t" path="res://assets/sprites/crown.png" id="23_6w6mm"]
 [ext_resource type="Texture2D" uid="uid://bebsdwgasgljj" path="res://assets/rps/icons/scissors_hovered.png" id="24_gkmcc"]
 
 [node name="Main" type="Node" unique_id=1911867851]
@@ -116,6 +117,13 @@ vs_sfx = ExtResource("16_rofvo")
 offset_right = 640.0
 offset_bottom = 360.0
 texture = ExtResource("8_a8run")
+
+[node name="Crown" type="TextureRect" parent="BracketUI" unique_id=2041619748]
+offset_left = 396.0
+offset_top = 51.0
+offset_right = 407.0
+offset_bottom = 60.0
+texture = ExtResource("23_6w6mm")
 
 [node name="Round1" type="Button" parent="BracketUI" unique_id=1923508804]
 visible = false
@@ -271,17 +279,17 @@ texture_normal = ExtResource("21_0bhws")
 texture_hover = ExtResource("24_gkmcc")
 
 [node name="You" type="Label" parent="MatchUI" unique_id=1352104349]
-offset_left = 41.0
-offset_top = 41.0
-offset_right = 81.0
-offset_bottom = 64.0
+offset_left = 102.0
+offset_top = 33.0
+offset_right = 142.0
+offset_bottom = 56.0
 text = "YOU"
 
 [node name="OpponentName" type="Label" parent="MatchUI" unique_id=958520170]
-offset_left = 470.0
-offset_top = 293.0
-offset_right = 510.0
-offset_bottom = 316.0
+offset_left = 465.0
+offset_top = 296.0
+offset_right = 505.0
+offset_bottom = 319.0
 
 [node name="ArmWrestle" type="TextureRect" parent="MatchUI" unique_id=361872314]
 anchors_preset = 7
