@@ -113,22 +113,41 @@ offset_right = 640.0
 offset_bottom = 360.0
 texture = ExtResource("8_a8run")
 
-[node name="Round" type="Label" parent="BracketUI" unique_id=995814637]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Round1" type="Button" parent="BracketUI" unique_id=1923508804]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = 72.5
+offset_right = 139.0
+offset_bottom = 103.5
+grow_vertical = 2
+text = "Round 1"
 
-[node name="NextRound" type="Button" parent="BracketUI" unique_id=1923508804]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -31.0
-offset_right = 50.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Next Round"
+[node name="Round2" type="Button" parent="BracketUI" unique_id=1868327086]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = 0.5
+offset_right = 139.0
+offset_bottom = 31.5
+grow_vertical = 2
+text = "Round 2"
+
+[node name="Round3" type="Button" parent="BracketUI" unique_id=826179059]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = -69.5
+offset_right = 139.0
+offset_bottom = -38.5
+grow_vertical = 2
+text = "Round 3"
 
 [node name="NewRun" type="Button" parent="BracketUI" unique_id=113510435]
 anchors_preset = 7
@@ -399,7 +418,9 @@ step = 0.001
 value = 1.0
 
 [connection signal="pressed" from="MainMenu/MainMenuButtons/StartGame" to="MainMenu" method="_on_start_game_pressed"]
-[connection signal="pressed" from="BracketUI/NextRound" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/Round1" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/Round2" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/Round3" to="BracketUI" method="_on_button_pressed"]
 [connection signal="pressed" from="BracketUI/NewRun" to="BracketUI" method="_on_new_run_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Rock" to="MatchUI" method="_on_rock_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Paper" to="MatchUI" method="_on_paper_pressed"]

@@ -4,7 +4,9 @@ extends CanvasLayer
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
 @onready var round_label: Label = $Round
-@onready var next_round: Button = $NextRound
+@onready var round_1: Button = $Round1
+@onready var round_2: Button = $Round2
+@onready var round_3: Button = $Round3
 @onready var new_run: Button = $NewRun
 @onready var player_icon: TextureRect = $Icons/PlayerIcon
 @onready var player_panel: TextureRect = $PlayerPanel
@@ -54,14 +56,29 @@ func update_bracket_ui() -> void:
 
 	if PlayerProgress.has_won():
 		round_label.text = "WIN!"
-		next_round.hide()
+		round_1.hide()
+		round_2.hide()
+		round_3.hide()
 		new_run.show()
 	else:
 		current_opponent = potential_opponents[PlayerProgress.round_number]
 		opp_panel.texture = current_opponent.panel_art
 		round_label.text = str(PlayerProgress.round_number + 1)
-		next_round.show()
+		show_next_round_button()
 		new_run.hide()
+
+
+func show_next_round_button() -> void:
+	if PlayerProgress.round_number == 0:
+		round_1.show()
+
+	if PlayerProgress.round_number == 1:
+		round_1.hide()
+		round_2.show()
+
+	if PlayerProgress.round_number == 2:
+		round_2.hide()
+		round_3.show()
 
 
 func go_to_next_round() -> void:
@@ -73,6 +90,8 @@ func _on_new_run_pressed() -> void:
 
 
 func reset_bracket() -> void:
+	round_2.hide()
+	round_3.hide()
 	PlayerProgress.reset_round_number()
 	icon_position = 0
 	player_icon.position = player_bracket_icon_positions[0]
