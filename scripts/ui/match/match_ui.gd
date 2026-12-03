@@ -3,10 +3,13 @@ extends CanvasLayer
 enum choice {ROCK, PAPER, SCISSORS}
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
-@onready var rps_choices: HBoxContainer = $RPSChoices
+@onready var rps_choices: VBoxContainer = $RPSChoices
 @onready var countdown: Label = $Countdown
 @onready var bracket_ui: CanvasLayer = %BracketUI
 @onready var opponent_name: Label = $OpponentName
+@onready var arm_wrestle: TextureRect = $ArmWrestle
+@onready var win_lose: Label = $WinLose
+@onready var hands: HBoxContainer = $RPSHands/Hands
 
 var player_choice: choice
 var player_last_choice = null
@@ -18,16 +21,25 @@ var score_modifier: int = 1
 func reset_match() -> void:
 	score = 0
 	score_modifier = 1
+	win_lose.hide()
+	arm_wrestle.rotation_degrees = 0
 	rps_choices.show()
+	hands.hide()
 	opponent_name.text = bracket_ui.current_opponent.name
 
 
 func win_match() -> void:
+	win_lose.text = "WIN"
+	win_lose.show()
+	await get_tree().create_timer(1.5).timeout
 	PlayerProgress.increment_round()
 	game_state_machine._on_transition_requested(game_state_machine.current_state, GameState.State.BRACKET)
 
 
 func lose_match() -> void:
+	win_lose.text = "LOSE"
+	win_lose.show()
+	await get_tree().create_timer(1).timeout
 	PlayerProgress.reset_round_number()
 	game_state_machine._on_transition_requested(game_state_machine.current_state, GameState.State.BRACKET)
 
@@ -51,18 +63,26 @@ func _on_scissors_pressed() -> void:
 
 
 func start_round_countdown(p_choice: choice) -> void:
+	hands.change_images(0, 0)
+	hands.show()
 	countdown.text = "3"
 	countdown.show()
+	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	countdown.text = "2"
+	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	countdown.text = "1"
+	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	arm_wrestle_turn()
+	hands.change_images(player_choice, opponent_choice)
 	countdown.text = "Knockout!"
 	await get_tree().create_timer(0.6).timeout
 	countdown.hide()
 	player_last_choice = p_choice
+	await get_tree().create_timer(1).timeout
+	hands.hide()
 
 
 func arm_wrestle_turn() -> void:
@@ -113,6 +133,8 @@ func pick_random() -> void:
 
 func change_score(value: int) -> void:
 	score += value * score_modifier
+	update_arm_rotation()
+	await get_tree().create_timer(3).timeout
 	if is_player_winner():
 		win_match()
 	elif is_opponent_winner():
@@ -120,6 +142,11 @@ func change_score(value: int) -> void:
 	else:
 		setup_next_round()
 
+
+func update_arm_rotation() -> void:
+	var arm_rotate_tween := create_tween()
+	arm_rotate_tween.tween_property(arm_wrestle, "rotation_degrees", (rotation + (score * -20)), 1.4)
+	await arm_rotate_tween.finished
 
 func is_player_winner() -> bool:
 	return score >= 3
@@ -130,6 +157,7 @@ func is_opponent_winner() -> bool:
 
 
 func setup_next_round() -> void:
+	win_lose.hide()
 	rps_choices.show()
 
 

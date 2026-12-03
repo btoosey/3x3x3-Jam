@@ -6,26 +6,49 @@ extends CanvasLayer
 @onready var round_label: Label = $Round
 @onready var next_round: Button = $NextRound
 @onready var new_run: Button = $NewRun
-@onready var player_icon: TextureRect = $PlayerIcon
+@onready var player_icon: TextureRect = $Icons/PlayerIcon
+@onready var player_panel: TextureRect = $PlayerPanel
+@onready var opp_panel: TextureRect = $OppPanel
+var icon_position: int = 0
+var player_panel_home_position: Vector2
+var opp_panel_home_position: Vector2
 
 const THE_CHEAT = preload("uid://begscl56ix4kt")
 
-const bracket_icon_positions: Dictionary = {
-	0: Vector2(90,230),
-	1: Vector2(120, 200),
-	2: Vector2(170, 150),
-	3: Vector2(280, 120)
+const player_bracket_icon_positions: Dictionary = {
+	0: Vector2(207,301),
+	1: Vector2(207, 261),
+	2: Vector2(231, 229),
+	3: Vector2(231, 190),
+	4: Vector2(280, 161),
+	5: Vector2(280, 121),
+	6: Vector2(376, 67),
 }
 
 var potential_opponents: Array = []
 var current_opponent: OpponentStats
 
 
+func _ready() -> void:
+	player_panel_home_position = player_panel.position
+	opp_panel_home_position = opp_panel.position
+
+
 func _on_button_pressed() -> void:
+	move_to_next_position()
+	await get_tree().create_timer(1.4).timeout
+	var player_tween := create_tween()
+	player_tween.tween_property(player_panel, "position", Vector2.ZERO, 0.2)
+	await get_tree().create_timer(1.5).timeout
+	var opp_tween := create_tween()
+	opp_tween.tween_property(opp_panel, "position", Vector2.ZERO, 0.2)
+	await get_tree().create_timer(1.5).timeout
 	go_to_next_round()
 
 
 func update_bracket_ui() -> void:
+	player_panel.position = player_panel_home_position
+	opp_panel.position = opp_panel_home_position
 	if PlayerProgress.round_number == 0:
 		decide_opponent_order()
 
@@ -35,6 +58,7 @@ func update_bracket_ui() -> void:
 		new_run.show()
 	else:
 		current_opponent = potential_opponents[PlayerProgress.round_number]
+		opp_panel.texture = current_opponent.panel_art
 		round_label.text = str(PlayerProgress.round_number + 1)
 		next_round.show()
 		new_run.hide()
@@ -51,7 +75,7 @@ func _on_new_run_pressed() -> void:
 func reset_bracket() -> void:
 	PlayerProgress.reset_round_number()
 	update_bracket_ui()
-	player_icon.position = bracket_icon_positions[0]
+	player_icon.position = player_bracket_icon_positions[0]
 
 
 func decide_opponent_order() -> void:
@@ -60,6 +84,8 @@ func decide_opponent_order() -> void:
 	potential_opponents.insert(2, THE_CHEAT)
 
 
-func play_icon_movement() -> void:
+func move_to_next_position(is_first_round: bool = false) -> void:
+	if not is_first_round:
+		icon_position += 1
 	var tween = create_tween()
-	tween.tween_property(player_icon, "position", bracket_icon_positions[PlayerProgress.round_number], 1)
+	tween.tween_property(player_icon, "position", player_bracket_icon_positions[icon_position], .8)
