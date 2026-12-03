@@ -1,6 +1,8 @@
 extends CanvasLayer
 
 @export var opponents: Array[OpponentStats]
+@export var whoosh_sfx: AudioStream
+@export var vs_sfx: AudioStream
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
 @onready var round_1: Button = $Round1
@@ -41,11 +43,14 @@ func _on_button_pressed() -> void:
 	move_to_next_position()
 	await get_tree().create_timer(1.4).timeout
 	var player_tween := create_tween()
+	SFXPlayer.play(whoosh_sfx)
 	player_tween.tween_property(player_panel, "position", Vector2.ZERO, 0.2)
 	await get_tree().create_timer(0.8).timeout
+	SFXPlayer.play(vs_sfx)
 	vs.show()
 	await get_tree().create_timer(0.8).timeout
 	var opp_tween := create_tween()
+	SFXPlayer.play(whoosh_sfx)
 	opp_tween.tween_property(opp_panel, "position", Vector2.ZERO, 0.2)
 	await get_tree().create_timer(1.5).timeout
 	go_to_next_round()

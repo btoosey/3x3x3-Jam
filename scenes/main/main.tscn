@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bgrglm1aemu1k" path="res://scenes/main/main.gd" id="1_k2fmo"]
 [ext_resource type="Script" uid="uid://b4au8pmkhwese" path="res://scripts/state_machines/game_state_machine/game_states/main_menu_state.gd" id="2_iuonh"]
 [ext_resource type="Script" uid="uid://dcfr33b6je7d4" path="res://scripts/ui/main_menu/main_menu.gd" id="2_l3cfh"]
+[ext_resource type="AudioStream" uid="uid://dvdoqqevwhvnc" path="res://assets/music/octosound-speed-185489.mp3" id="2_tbnf8"]
 [ext_resource type="Script" uid="uid://ss022f3gt6p5" path="res://scripts/state_machines/game_state_machine/game_states/play_state.gd" id="4_6q06x"]
 [ext_resource type="Script" uid="uid://d4myw45mgeu72" path="res://scripts/state_machines/game_state_machine/game_states/bracket_state.gd" id="4_hujxm"]
 [ext_resource type="Script" uid="uid://b2j0u8g8idf04" path="res://scripts/ui/pause_menu/pause_menu.gd" id="6_ow5a4"]
@@ -11,19 +12,23 @@
 [ext_resource type="Texture2D" uid="uid://clp6iuc2a326u" path="res://assets/sprites/bracket.png" id="8_a8run"]
 [ext_resource type="Script" uid="uid://dtx545tdlxycf" path="res://scripts/ui/match/match_ui.gd" id="8_b1x3f"]
 [ext_resource type="Script" uid="uid://oq2mgkw6yhi1" path="res://data/opponents/opponent_stats.gd" id="8_hxu8e"]
+[ext_resource type="Texture2D" uid="uid://51j5to5qksio" path="res://assets/title/background.png" id="8_r1bmu"]
 [ext_resource type="Resource" uid="uid://cqup0mb8xxj7y" path="res://data/opponents/the_artist.tres" id="9_nvumn"]
 [ext_resource type="Resource" uid="uid://qnf3foipbcgi" path="res://data/opponents/the_cyclist.tres" id="10_ou6is"]
 [ext_resource type="Resource" uid="uid://svnt68dxyoa7" path="res://data/opponents/the_seamstress.tres" id="11_necax"]
 [ext_resource type="Resource" uid="uid://jrse3ennyojr" path="res://data/opponents/the_stonemason.tres" id="12_r4lks"]
 [ext_resource type="Resource" uid="uid://dnphgi6ylykxj" path="res://data/opponents/the_clown.tres" id="13_ou6is"]
 [ext_resource type="Resource" uid="uid://cjiujwcgh48pe" path="res://data/opponents/the_glazier.tres" id="14_necax"]
+[ext_resource type="AudioStream" uid="uid://cxcuubrb5j7id" path="res://assets/sfx/soundreality-whoosh-super-cape-390707.mp3" id="15_rofvo"]
 [ext_resource type="Theme" uid="uid://cfut522sndvxe" path="res://data/themes/button.tres" id="16_gkmcc"]
 [ext_resource type="Texture2D" uid="uid://xjgjbxnbut2s" path="res://assets/sprites/player.png" id="16_i7in8"]
+[ext_resource type="AudioStream" uid="uid://cf8mnhyxaf2hv" path="res://assets/sfx/freesound_community-box-crash-106687.mp3" id="16_rofvo"]
 [ext_resource type="Texture2D" uid="uid://bj76al8qoyy7o" path="res://assets/characters/panels/player.png" id="17_necax"]
 [ext_resource type="Texture2D" uid="uid://byd2yuvfnucfo" path="res://assets/rps/icons/rock.png" id="19_37hlw"]
 [ext_resource type="Texture2D" uid="uid://d4ajssn1qt11h" path="res://assets/arm_wrestle/background.png" id="19_i7in8"]
 [ext_resource type="Texture2D" uid="uid://c5b0ncpl1e52g" path="res://assets/arm_wrestle/arm.png" id="19_r4lks"]
 [ext_resource type="Texture2D" uid="uid://ckf3yw5uwbvcr" path="res://assets/rps/icons/paper.png" id="20_6llfj"]
+[ext_resource type="AudioStream" uid="uid://bbkbdppaghrqi" path="res://assets/sfx/ribhavagrawal-point-smooth-beep-230573.mp3" id="20_7nlll"]
 [ext_resource type="Texture2D" uid="uid://dlvtetly00il6" path="res://assets/rps/icons/rock_hovered.png" id="20_62atk"]
 [ext_resource type="Script" uid="uid://bnkcqks86xok0" path="res://scripts/ui/hands/hands.gd" id="20_m4h2d"]
 [ext_resource type="Texture2D" uid="uid://drovy01mrw0u4" path="res://assets/rps/icons/scissors.png" id="21_0bhws"]
@@ -31,16 +36,9 @@
 [ext_resource type="Texture2D" uid="uid://le4g2s6u2mlb" path="res://assets/rps/icons/paper_hovered.png" id="22_i7in8"]
 [ext_resource type="Texture2D" uid="uid://bebsdwgasgljj" path="res://assets/rps/icons/scissors_hovered.png" id="24_gkmcc"]
 
-[sub_resource type="Gradient" id="Gradient_ecg72"]
-colors = PackedColorArray(0.26666668, 0.39215687, 0.6784314, 1, 0.26666668, 0.39215687, 0.6784314, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_cj01r"]
-gradient = SubResource("Gradient_ecg72")
-fill_from = Vector2(0.33913043, 0.06521739)
-fill_to = Vector2(0.7173913, 0.92608696)
-
 [node name="Main" type="Node" unique_id=1911867851]
 script = ExtResource("1_k2fmo")
+main_music = ExtResource("2_tbnf8")
 
 [node name="GameStateMachine" type="Node" parent="." unique_id=1331143807 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_hyk8p")
@@ -67,7 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_cj01r")
+texture = ExtResource("8_r1bmu")
 
 [node name="Title" type="Label" parent="MainMenu" unique_id=893177840]
 anchors_preset = 8
@@ -76,13 +74,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -250.0
-offset_top = -145.5
+offset_top = -137.5
 offset_right = 250.0
-offset_bottom = 17.5
+offset_bottom = 25.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 64
 text = "rock, paper,
 wrestle!"
 horizontal_alignment = 1
@@ -95,9 +93,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = 45.0
+offset_top = 53.0
 offset_right = 100.0
-offset_bottom = 149.0
+offset_bottom = 157.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 24
@@ -106,15 +104,13 @@ theme_override_constants/separation = 24
 layout_mode = 2
 text = "Start Game"
 
-[node name="Settings" type="Button" parent="MainMenu/MainMenuButtons" unique_id=2146701926]
-layout_mode = 2
-text = "Settings"
-
 [node name="BracketUI" type="CanvasLayer" parent="." unique_id=1245090030]
 unique_name_in_owner = true
 visible = false
 script = ExtResource("7_yyfjg")
 opponents = Array[ExtResource("8_hxu8e")]([ExtResource("9_nvumn"), ExtResource("10_ou6is"), ExtResource("11_necax"), ExtResource("12_r4lks"), ExtResource("13_ou6is"), ExtResource("14_necax")])
+whoosh_sfx = ExtResource("15_rofvo")
+vs_sfx = ExtResource("16_rofvo")
 
 [node name="TextureRect" type="TextureRect" parent="BracketUI" unique_id=1488565973]
 offset_right = 640.0
@@ -159,6 +155,7 @@ grow_vertical = 2
 text = "Round 3"
 
 [node name="NewRun" type="Button" parent="BracketUI" unique_id=113510435]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -208,9 +205,9 @@ offset_bottom = 720.0
 
 [node name="OppPanelLabel" type="Label" parent="BracketUI/OppPanel" unique_id=1951654714]
 layout_mode = 0
-offset_left = 364.0
+offset_left = 356.0
 offset_top = 125.0
-offset_right = 653.0
+offset_right = 645.0
 offset_bottom = 238.0
 theme_override_font_sizes/font_size = 40
 text = "THE
@@ -240,6 +237,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 visible = false
 script = ExtResource("8_b1x3f")
+countdown_sfx = ExtResource("20_7nlll")
 
 [node name="TextureRect" type="TextureRect" parent="MatchUI" unique_id=881797639]
 offset_right = 40.0
@@ -302,6 +300,7 @@ mouse_filter = 2
 texture = ExtResource("19_r4lks")
 
 [node name="NewGame" type="Button" parent="MatchUI" unique_id=1145399356]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -391,6 +390,21 @@ theme_override_colors/font_outline_color = Color(0.26666668, 0.39215687, 0.67843
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 64
 text = "3"
+
+[node name="HandResult" type="Label" parent="MatchUI" unique_id=1411372308]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 26.0
+offset_right = 20.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0.53333336, 0.6039216, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1506977136]
 unique_name_in_owner = true
