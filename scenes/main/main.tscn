@@ -136,11 +136,18 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "New Run"
 
-[node name="PlayerIcon" type="TextureRect" parent="BracketUI" unique_id=1389734890]
-offset_left = 81.99999
-offset_top = 278.99997
-offset_right = 210.0
-offset_bottom = 406.99997
+[node name="Icons" type="Control" parent="BracketUI" unique_id=1236431329]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayerIcon" type="TextureRect" parent="BracketUI/Icons" unique_id=1389734890]
+layout_mode = 0
+offset_left = 209.99997
+offset_top = 302.99997
+offset_right = 338.0
+offset_bottom = 430.99997
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("9_ouso4")
 
