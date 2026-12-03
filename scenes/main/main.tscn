@@ -141,7 +141,7 @@ offset_top = -31.0
 offset_right = 50.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "New Run"
+text = "New Tournament"
 
 [node name="Icons" type="Control" parent="BracketUI" unique_id=1236431329]
 layout_mode = 3
@@ -172,6 +172,7 @@ offset_bottom = 720.0
 
 [node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("8_b1x3f")
 
 [node name="RPSChoices" type="VBoxContainer" parent="MatchUI" unique_id=1510214176]
