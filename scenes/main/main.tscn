@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://cjiujwcgh48pe" path="res://data/opponents/the_glazier.tres" id="14_necax"]
 [ext_resource type="Texture2D" uid="uid://bj76al8qoyy7o" path="res://assets/characters/panels/player.png" id="17_necax"]
 [ext_resource type="Texture2D" uid="uid://byd2yuvfnucfo" path="res://assets/rps/icons/rock.png" id="19_37hlw"]
+[ext_resource type="Texture2D" uid="uid://d4ajssn1qt11h" path="res://assets/arm_wrestle/background.png" id="19_i7in8"]
 [ext_resource type="Texture2D" uid="uid://c5b0ncpl1e52g" path="res://assets/arm_wrestle/arm.png" id="19_r4lks"]
 [ext_resource type="Texture2D" uid="uid://ckf3yw5uwbvcr" path="res://assets/rps/icons/paper.png" id="20_6llfj"]
 [ext_resource type="Texture2D" uid="uid://dlvtetly00il6" path="res://assets/rps/icons/rock_hovered.png" id="20_62atk"]
@@ -79,6 +80,7 @@ offset_right = 207.5
 offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 80
 text = "Game Title"
 
@@ -186,16 +188,41 @@ offset_top = -360.0
 offset_right = 237.0
 texture = ExtResource("17_necax")
 
+[node name="Label" type="Label" parent="BracketUI/PlayerPanel" unique_id=418507333]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 152.0
+offset_right = 233.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 88
+text = "YOU"
+
 [node name="OppPanel" type="TextureRect" parent="BracketUI" unique_id=510719301]
 offset_left = 183.0
 offset_top = 360.0
 offset_right = 823.0
 offset_bottom = 720.0
 
+[node name="OppPanelLabel" type="Label" parent="BracketUI/OppPanel" unique_id=1951654714]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 125.0
+offset_right = 653.0
+offset_bottom = 238.0
+theme_override_font_sizes/font_size = 54
+text = "THE
+MASON"
+horizontal_alignment = 1
+
 [node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
 unique_name_in_owner = true
 visible = false
 script = ExtResource("8_b1x3f")
+
+[node name="TextureRect" type="TextureRect" parent="MatchUI" unique_id=881797639]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("19_i7in8")
 
 [node name="RPSChoices" type="VBoxContainer" parent="MatchUI" unique_id=1510214176]
 anchors_preset = 4
@@ -222,21 +249,6 @@ texture_hover = ExtResource("22_i7in8")
 layout_mode = 2
 texture_normal = ExtResource("21_0bhws")
 texture_hover = ExtResource("24_gkmcc")
-
-[node name="Countdown" type="Label" parent="MatchUI" unique_id=2071726339]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "3"
 
 [node name="You" type="Label" parent="MatchUI" unique_id=1352104349]
 offset_left = 41.0
@@ -294,6 +306,23 @@ offset_bottom = 63.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "New Tournament"
+
+[node name="Countdown" type="Label" parent="MatchUI" unique_id=2071726339]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "3"
 
 [node name="RPSHands" type="Control" parent="MatchUI" unique_id=863606412]
 layout_mode = 3

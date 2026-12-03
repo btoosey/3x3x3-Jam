@@ -13,6 +13,7 @@ extends CanvasLayer
 var icon_position: int = 0
 var player_panel_home_position: Vector2
 var opp_panel_home_position: Vector2
+@onready var opp_panel_label: Label = $OppPanel/OppPanelLabel
 
 const THE_CHEAT = preload("uid://begscl56ix4kt")
 
@@ -61,6 +62,8 @@ func update_bracket_ui() -> void:
 	else:
 		current_opponent = potential_opponents[PlayerProgress.round_number]
 		opp_panel.texture = current_opponent.panel_art
+		opp_panel_label.text = "THE\n%s" % current_opponent.name
+		
 		show_next_round_button()
 		new_run.hide()
 

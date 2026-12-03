@@ -30,7 +30,7 @@ func reset_match() -> void:
 	arm_wrestle.rotation_degrees = 0
 	rps_choices.show()
 	hands.hide()
-	opponent_name.text = bracket_ui.current_opponent.name
+	opponent_name.text = "The %s" % bracket_ui.current_opponent.name
 
 
 func win_match() -> void:
@@ -81,7 +81,7 @@ func start_round_countdown(p_choice: choice) -> void:
 	await get_tree().create_timer(0.6).timeout
 	arm_wrestle_turn()
 	hands.change_images(player_choice, opponent_choice)
-	countdown.text = "Knockout!"
+	countdown.text = "WRESTLE!"
 	await get_tree().create_timer(0.6).timeout
 	countdown.hide()
 	player_last_choice = p_choice
