@@ -7,7 +7,11 @@ extends CanvasLayer
 @onready var next_round: Button = $NextRound
 @onready var new_run: Button = $NewRun
 @onready var player_icon: TextureRect = $Icons/PlayerIcon
+@onready var player_panel: TextureRect = $PlayerPanel
+@onready var opp_panel: TextureRect = $OppPanel
 var icon_position: int = 0
+var player_panel_home_position: Vector2
+var opp_panel_home_position: Vector2
 
 const THE_CHEAT = preload("uid://begscl56ix4kt")
 
@@ -25,13 +29,25 @@ var potential_opponents: Array = []
 var current_opponent: OpponentStats
 
 
+func _ready() -> void:
+	player_panel_home_position = player_panel.position
+	opp_panel_home_position = opp_panel.position
+
+
 func _on_button_pressed() -> void:
 	move_to_next_position()
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(1.4).timeout
+	var player_tween := create_tween()
+	player_tween.tween_property(player_panel, "position", Vector2.ZERO, 0.2)
+	await get_tree().create_timer(1.5).timeout
+	var opp_tween := create_tween()
+	opp_tween.tween_property(opp_panel, "position", Vector2.ZERO, 0.2)
+	await get_tree().create_timer(1.5).timeout
 	go_to_next_round()
 
 
 func update_bracket_ui() -> void:
+	player_panel.position = player_panel_home_position
 	if PlayerProgress.round_number == 0:
 		decide_opponent_order()
 
