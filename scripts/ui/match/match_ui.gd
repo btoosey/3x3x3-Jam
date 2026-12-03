@@ -9,6 +9,7 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var opponent_name: Label = $OpponentName
 @onready var arm_wrestle: TextureRect = $ArmWrestle
 @onready var win_lose: Label = $WinLose
+@onready var hands: HBoxContainer = $RPSHands/Hands
 
 var player_choice: choice
 var player_last_choice = null
@@ -61,18 +62,26 @@ func _on_scissors_pressed() -> void:
 
 
 func start_round_countdown(p_choice: choice) -> void:
+	hands.change_images(0, 0)
+	hands.show()
 	countdown.text = "3"
 	countdown.show()
+	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	countdown.text = "2"
+	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	countdown.text = "1"
+	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	arm_wrestle_turn()
+	hands.change_images(player_choice, opponent_choice)
 	countdown.text = "Knockout!"
 	await get_tree().create_timer(0.6).timeout
 	countdown.hide()
 	player_last_choice = p_choice
+	await get_tree().create_timer(1).timeout
+	hands.hide()
 
 
 func arm_wrestle_turn() -> void:
