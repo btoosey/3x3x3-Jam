@@ -3,7 +3,6 @@ extends CanvasLayer
 @export var opponents: Array[OpponentStats]
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
-@onready var round_label: Label = $Round
 @onready var round_1: Button = $Round1
 @onready var round_2: Button = $Round2
 @onready var round_3: Button = $Round3
@@ -55,7 +54,6 @@ func update_bracket_ui() -> void:
 		decide_opponent_order()
 
 	if PlayerProgress.has_won():
-		round_label.text = "WIN!"
 		round_1.hide()
 		round_2.hide()
 		round_3.hide()
@@ -63,7 +61,6 @@ func update_bracket_ui() -> void:
 	else:
 		current_opponent = potential_opponents[PlayerProgress.round_number]
 		opp_panel.texture = current_opponent.panel_art
-		round_label.text = str(PlayerProgress.round_number + 1)
 		show_next_round_button()
 		new_run.hide()
 

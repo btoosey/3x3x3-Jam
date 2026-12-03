@@ -184,9 +184,9 @@ offset_right = 237.0
 texture = ExtResource("17_necax")
 
 [node name="OppPanel" type="TextureRect" parent="BracketUI" unique_id=510719301]
-offset_left = 188.0
+offset_left = 183.0
 offset_top = 360.0
-offset_right = 828.0
+offset_right = 823.0
 offset_bottom = 720.0
 
 [node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
