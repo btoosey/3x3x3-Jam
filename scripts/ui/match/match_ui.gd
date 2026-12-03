@@ -7,6 +7,8 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var countdown: Label = $Countdown
 @onready var bracket_ui: CanvasLayer = %BracketUI
 @onready var opponent_name: Label = $OpponentName
+@onready var arm_wrestle: TextureRect = $ArmWrestle
+@onready var win_lose: Label = $WinLose
 
 var player_choice: choice
 var player_last_choice = null
@@ -18,16 +20,24 @@ var score_modifier: int = 1
 func reset_match() -> void:
 	score = 0
 	score_modifier = 1
+	win_lose.hide()
+	arm_wrestle.rotation_degrees = 0
 	rps_choices.show()
 	opponent_name.text = bracket_ui.current_opponent.name
 
 
 func win_match() -> void:
+	win_lose.text = "WIN"
+	win_lose.show()
+	await get_tree().create_timer(1.5).timeout
 	PlayerProgress.increment_round()
 	game_state_machine._on_transition_requested(game_state_machine.current_state, GameState.State.BRACKET)
 
 
 func lose_match() -> void:
+	win_lose.text = "LOSE"
+	win_lose.show()
+	await get_tree().create_timer(1).timeout
 	PlayerProgress.reset_round_number()
 	game_state_machine._on_transition_requested(game_state_machine.current_state, GameState.State.BRACKET)
 
@@ -113,6 +123,8 @@ func pick_random() -> void:
 
 func change_score(value: int) -> void:
 	score += value * score_modifier
+	update_arm_rotation()
+	await get_tree().create_timer(3).timeout
 	if is_player_winner():
 		win_match()
 	elif is_opponent_winner():
@@ -120,6 +132,11 @@ func change_score(value: int) -> void:
 	else:
 		setup_next_round()
 
+
+func update_arm_rotation() -> void:
+	var arm_rotate_tween := create_tween()
+	arm_rotate_tween.tween_property(arm_wrestle, "rotation_degrees", (rotation + (score * -20)), 1.4)
+	await arm_rotate_tween.finished
 
 func is_player_winner() -> bool:
 	return score >= 3
@@ -130,6 +147,7 @@ func is_opponent_winner() -> bool:
 
 
 func setup_next_round() -> void:
+	win_lose.hide()
 	rps_choices.show()
 
 

@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://dnphgi6ylykxj" path="res://data/opponents/the_clown.tres" id="13_ou6is"]
 [ext_resource type="Resource" uid="uid://cjiujwcgh48pe" path="res://data/opponents/the_glazier.tres" id="14_necax"]
 [ext_resource type="Texture2D" uid="uid://bj76al8qoyy7o" path="res://assets/characters/panels/player.png" id="17_necax"]
+[ext_resource type="Texture2D" uid="uid://c5b0ncpl1e52g" path="res://assets/arm_wrestle/arm.png" id="19_r4lks"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
 colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
@@ -212,6 +213,33 @@ offset_left = 502.0
 offset_top = 293.0
 offset_right = 542.0
 offset_bottom = 316.0
+
+[node name="ArmWrestle" type="TextureRect" parent="MatchUI" unique_id=361872314]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -269.0
+offset_right = 96.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(96, 240)
+texture = ExtResource("19_r4lks")
+
+[node name="WinLose" type="Label" parent="MatchUI" unique_id=46360356]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1506977136]
 unique_name_in_owner = true
