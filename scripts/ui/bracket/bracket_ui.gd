@@ -48,6 +48,7 @@ func _on_button_pressed() -> void:
 
 func update_bracket_ui() -> void:
 	player_panel.position = player_panel_home_position
+	opp_panel.position = opp_panel_home_position
 	if PlayerProgress.round_number == 0:
 		decide_opponent_order()
 
@@ -57,6 +58,7 @@ func update_bracket_ui() -> void:
 		new_run.show()
 	else:
 		current_opponent = potential_opponents[PlayerProgress.round_number]
+		opp_panel.texture = current_opponent.panel_art
 		round_label.text = str(PlayerProgress.round_number + 1)
 		next_round.show()
 		new_run.hide()

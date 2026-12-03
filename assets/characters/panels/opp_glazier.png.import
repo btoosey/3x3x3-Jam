@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mq1ebsmf7fhf"
-path="res://.godot/imported/opp.png-2fd387e6a5294512cfcaa5c90090245e.ctex"
+uid="uid://m2ip4agsqhvf"
+path="res://.godot/imported/opp_glazier.png-806be1f449059a06dd736f5dada285de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/panels/opp.png"
-dest_files=["res://.godot/imported/opp.png-2fd387e6a5294512cfcaa5c90090245e.ctex"]
+source_file="res://assets/characters/panels/opp_glazier.png"
+dest_files=["res://.godot/imported/opp_glazier.png-806be1f449059a06dd736f5dada285de.ctex"]
 
 [params]
 

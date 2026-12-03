@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="OpponentStats" format=3 uid="uid://svnt68dxyoa7"]
 
+[ext_resource type="Texture2D" uid="uid://bneu5qlvcq1pu" path="res://assets/characters/panels/opp_seamstress.png" id="1_c3tdy"]
 [ext_resource type="Script" uid="uid://oq2mgkw6yhi1" path="res://data/opponents/opponent_stats.gd" id="1_y56cs"]
 
 [resource]
 script = ExtResource("1_y56cs")
 name = "Seamstress"
 choice = 2
+panel_art = ExtResource("1_c3tdy")
 metadata/_custom_type_script = "uid://oq2mgkw6yhi1"

@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="OpponentStats" format=3 uid="uid://qnf3foipbcgi"]
 
 [ext_resource type="Script" uid="uid://oq2mgkw6yhi1" path="res://data/opponents/opponent_stats.gd" id="1_ch1oo"]
+[ext_resource type="Texture2D" uid="uid://cpgdbc5ay3qf0" path="res://assets/characters/panels/opp_cyclist.png" id="1_tjnug"]
 
 [resource]
 script = ExtResource("1_ch1oo")
 name = "Cyclist"
+panel_art = ExtResource("1_tjnug")
 metadata/_custom_type_script = "uid://oq2mgkw6yhi1"

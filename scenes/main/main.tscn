@@ -19,7 +19,6 @@
 [ext_resource type="Resource" uid="uid://dnphgi6ylykxj" path="res://data/opponents/the_clown.tres" id="13_ou6is"]
 [ext_resource type="Resource" uid="uid://cjiujwcgh48pe" path="res://data/opponents/the_glazier.tres" id="14_necax"]
 [ext_resource type="Texture2D" uid="uid://bj76al8qoyy7o" path="res://assets/characters/panels/player.png" id="17_necax"]
-[ext_resource type="Texture2D" uid="uid://mq1ebsmf7fhf" path="res://assets/characters/panels/opp.png" id="18_r4lks"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
 colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
@@ -164,7 +163,6 @@ offset_left = 188.0
 offset_top = 360.0
 offset_right = 828.0
 offset_bottom = 720.0
-texture = ExtResource("18_r4lks")
 
 [node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
 unique_name_in_owner = true
