@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal player_lost
+
 enum choice {ROCK, PAPER, SCISSORS}
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
@@ -10,6 +12,7 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var arm_wrestle: TextureRect = $ArmWrestle
 @onready var win_lose: Label = $WinLose
 @onready var hands: HBoxContainer = $RPSHands/Hands
+@onready var new_game: Button = $NewGame
 
 var player_choice: choice
 var player_last_choice = null
@@ -40,8 +43,7 @@ func lose_match() -> void:
 	win_lose.text = "LOSE"
 	win_lose.show()
 	await get_tree().create_timer(1).timeout
-	PlayerProgress.reset_round_number()
-	game_state_machine._on_transition_requested(game_state_machine.current_state, GameState.State.BRACKET)
+	new_game.show()
 
 
 func _on_rock_pressed() -> void:
@@ -167,3 +169,8 @@ func is_draw() -> bool:
 
 func player_won() -> bool:
 	return player_choice == opponent_choice + 1 or (player_choice == 0 and opponent_choice == 2)
+
+
+func _on_new_game_pressed() -> void:
+	player_lost.emit()
+	game_state_machine._on_transition_requested(game_state_machine.current_state, GameState.State.BRACKET)

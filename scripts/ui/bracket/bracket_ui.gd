@@ -74,8 +74,9 @@ func _on_new_run_pressed() -> void:
 
 func reset_bracket() -> void:
 	PlayerProgress.reset_round_number()
-	update_bracket_ui()
+	icon_position = 0
 	player_icon.position = player_bracket_icon_positions[0]
+	update_bracket_ui()
 
 
 func decide_opponent_order() -> void:
