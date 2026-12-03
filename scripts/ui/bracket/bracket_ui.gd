@@ -18,13 +18,13 @@ var opp_panel_home_position: Vector2
 const THE_CHEAT = preload("uid://begscl56ix4kt")
 
 const player_bracket_icon_positions: Dictionary = {
-	0: Vector2(227, 301),
-	1: Vector2(227, 261),
-	2: Vector2(251, 229),
-	3: Vector2(251, 190),
-	4: Vector2(300, 161),
-	5: Vector2(300, 121),
-	6: Vector2(396, 67),
+	0: Vector2(229, 305),
+	1: Vector2(229, 267),
+	2: Vector2(253, 235),
+	3: Vector2(253, 196),
+	4: Vector2(302, 167),
+	5: Vector2(302, 127),
+	6: Vector2(398, 73),
 }
 
 var potential_opponents: Array = []

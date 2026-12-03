@@ -1,0 +1,30 @@
+[gd_resource type="Theme" format=3 uid="uid://cfut522sndvxe"]
+
+[ext_resource type="StyleBox" uid="uid://da45q8k773oxe" path="res://data/themes/button_style.tres" id="1_ffa44"]
+[ext_resource type="StyleBox" uid="uid://cknrh6ie2dabt" path="res://data/themes/button_hover_style.tres" id="1_tembx"]
+
+[resource]
+Button/colors/font_color = Color(0.26666668, 0.39215687, 0.6784314, 1)
+Button/colors/font_disabled_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_disabled_color = Color(0, 0, 0, 1)
+Button/colors/icon_focus_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_normal_color = Color(0, 0, 0, 1)
+Button/colors/icon_pressed_color = Color(0, 0, 0, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 24
+Button/fonts/font = null
+Button/styles/disabled = null
+Button/styles/focus = null
+Button/styles/hover = ExtResource("1_tembx")
+Button/styles/normal = ExtResource("1_ffa44")
+Button/styles/pressed = null
