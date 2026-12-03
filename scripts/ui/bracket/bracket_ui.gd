@@ -3,8 +3,9 @@ extends CanvasLayer
 @export var opponents: Array[OpponentStats]
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
-@onready var round_label: Label = $Round
-@onready var next_round: Button = $NextRound
+@onready var round_1: Button = $Round1
+@onready var round_2: Button = $Round2
+@onready var round_3: Button = $Round3
 @onready var new_run: Button = $NewRun
 @onready var player_icon: TextureRect = $Icons/PlayerIcon
 @onready var player_panel: TextureRect = $PlayerPanel
@@ -12,17 +13,19 @@ extends CanvasLayer
 var icon_position: int = 0
 var player_panel_home_position: Vector2
 var opp_panel_home_position: Vector2
+@onready var opp_panel_label: Label = $OppPanel/OppPanelLabel
+@onready var vs: Label = $VS
 
 const THE_CHEAT = preload("uid://begscl56ix4kt")
 
 const player_bracket_icon_positions: Dictionary = {
-	0: Vector2(207,301),
-	1: Vector2(207, 261),
-	2: Vector2(231, 229),
-	3: Vector2(231, 190),
-	4: Vector2(280, 161),
-	5: Vector2(280, 121),
-	6: Vector2(376, 67),
+	0: Vector2(229, 305),
+	1: Vector2(229, 267),
+	2: Vector2(253, 235),
+	3: Vector2(253, 196),
+	4: Vector2(302, 167),
+	5: Vector2(302, 127),
+	6: Vector2(398, 73),
 }
 
 var potential_opponents: Array = []
@@ -39,7 +42,9 @@ func _on_button_pressed() -> void:
 	await get_tree().create_timer(1.4).timeout
 	var player_tween := create_tween()
 	player_tween.tween_property(player_panel, "position", Vector2.ZERO, 0.2)
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(0.8).timeout
+	vs.show()
+	await get_tree().create_timer(0.8).timeout
 	var opp_tween := create_tween()
 	opp_tween.tween_property(opp_panel, "position", Vector2.ZERO, 0.2)
 	await get_tree().create_timer(1.5).timeout
@@ -49,19 +54,35 @@ func _on_button_pressed() -> void:
 func update_bracket_ui() -> void:
 	player_panel.position = player_panel_home_position
 	opp_panel.position = opp_panel_home_position
+	vs.hide()
 	if PlayerProgress.round_number == 0:
 		decide_opponent_order()
 
 	if PlayerProgress.has_won():
-		round_label.text = "WIN!"
-		next_round.hide()
+		round_1.hide()
+		round_2.hide()
+		round_3.hide()
 		new_run.show()
 	else:
 		current_opponent = potential_opponents[PlayerProgress.round_number]
 		opp_panel.texture = current_opponent.panel_art
-		round_label.text = str(PlayerProgress.round_number + 1)
-		next_round.show()
+		opp_panel_label.text = "THE\n%s" % current_opponent.name
+		
+		show_next_round_button()
 		new_run.hide()
+
+
+func show_next_round_button() -> void:
+	if PlayerProgress.round_number == 0:
+		round_1.show()
+
+	if PlayerProgress.round_number == 1:
+		round_1.hide()
+		round_2.show()
+
+	if PlayerProgress.round_number == 2:
+		round_2.hide()
+		round_3.show()
 
 
 func go_to_next_round() -> void:
@@ -73,6 +94,8 @@ func _on_new_run_pressed() -> void:
 
 
 func reset_bracket() -> void:
+	round_2.hide()
+	round_3.hide()
 	PlayerProgress.reset_round_number()
 	icon_position = 0
 	player_icon.position = player_bracket_icon_positions[0]

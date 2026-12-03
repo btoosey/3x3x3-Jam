@@ -12,22 +12,27 @@
 [ext_resource type="Script" uid="uid://dtx545tdlxycf" path="res://scripts/ui/match/match_ui.gd" id="8_b1x3f"]
 [ext_resource type="Script" uid="uid://oq2mgkw6yhi1" path="res://data/opponents/opponent_stats.gd" id="8_hxu8e"]
 [ext_resource type="Resource" uid="uid://cqup0mb8xxj7y" path="res://data/opponents/the_artist.tres" id="9_nvumn"]
-[ext_resource type="Texture2D" uid="uid://bf31knvkeeyxf" path="res://assets/icon/icon.svg" id="9_ouso4"]
 [ext_resource type="Resource" uid="uid://qnf3foipbcgi" path="res://data/opponents/the_cyclist.tres" id="10_ou6is"]
 [ext_resource type="Resource" uid="uid://svnt68dxyoa7" path="res://data/opponents/the_seamstress.tres" id="11_necax"]
 [ext_resource type="Resource" uid="uid://jrse3ennyojr" path="res://data/opponents/the_stonemason.tres" id="12_r4lks"]
 [ext_resource type="Resource" uid="uid://dnphgi6ylykxj" path="res://data/opponents/the_clown.tres" id="13_ou6is"]
 [ext_resource type="Resource" uid="uid://cjiujwcgh48pe" path="res://data/opponents/the_glazier.tres" id="14_necax"]
+[ext_resource type="Theme" uid="uid://cfut522sndvxe" path="res://data/themes/button.tres" id="16_gkmcc"]
+[ext_resource type="Texture2D" uid="uid://xjgjbxnbut2s" path="res://assets/sprites/player.png" id="16_i7in8"]
 [ext_resource type="Texture2D" uid="uid://bj76al8qoyy7o" path="res://assets/characters/panels/player.png" id="17_necax"]
 [ext_resource type="Texture2D" uid="uid://byd2yuvfnucfo" path="res://assets/rps/icons/rock.png" id="19_37hlw"]
+[ext_resource type="Texture2D" uid="uid://d4ajssn1qt11h" path="res://assets/arm_wrestle/background.png" id="19_i7in8"]
 [ext_resource type="Texture2D" uid="uid://c5b0ncpl1e52g" path="res://assets/arm_wrestle/arm.png" id="19_r4lks"]
 [ext_resource type="Texture2D" uid="uid://ckf3yw5uwbvcr" path="res://assets/rps/icons/paper.png" id="20_6llfj"]
+[ext_resource type="Texture2D" uid="uid://dlvtetly00il6" path="res://assets/rps/icons/rock_hovered.png" id="20_62atk"]
 [ext_resource type="Script" uid="uid://bnkcqks86xok0" path="res://scripts/ui/hands/hands.gd" id="20_m4h2d"]
 [ext_resource type="Texture2D" uid="uid://drovy01mrw0u4" path="res://assets/rps/icons/scissors.png" id="21_0bhws"]
 [ext_resource type="Texture2D" uid="uid://dj6q05osm6cfv" path="res://assets/rps/hands/rock.png" id="21_p8abn"]
+[ext_resource type="Texture2D" uid="uid://le4g2s6u2mlb" path="res://assets/rps/icons/paper_hovered.png" id="22_i7in8"]
+[ext_resource type="Texture2D" uid="uid://bebsdwgasgljj" path="res://assets/rps/icons/scissors_hovered.png" id="24_gkmcc"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
-colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
+colors = PackedColorArray(0.26666668, 0.39215687, 0.6784314, 1, 0.26666668, 0.39215687, 0.6784314, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_cj01r"]
 gradient = SubResource("Gradient_ecg72")
@@ -70,14 +75,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -207.5
-offset_top = -127.0
-offset_right = 207.5
-offset_bottom = -17.0
+offset_left = -250.0
+offset_top = -145.5
+offset_right = 250.0
+offset_bottom = 17.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 80
-text = "Game Title"
+text = "rock, paper,
+wrestle!"
+horizontal_alignment = 1
 
 [node name="MainMenuButtons" type="VBoxContainer" parent="MainMenu" unique_id=226532878]
 custom_minimum_size = Vector2(200, 0)
@@ -86,13 +94,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = 16.0
-offset_right = 48.0
-offset_bottom = 82.0
+offset_left = -100.0
+offset_top = 45.0
+offset_right = 100.0
+offset_bottom = 149.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 24
 
 [node name="StartGame" type="Button" parent="MainMenu/MainMenuButtons" unique_id=610939479]
 layout_mode = 2
@@ -113,22 +121,42 @@ offset_right = 640.0
 offset_bottom = 360.0
 texture = ExtResource("8_a8run")
 
-[node name="Round" type="Label" parent="BracketUI" unique_id=995814637]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Round1" type="Button" parent="BracketUI" unique_id=1923508804]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = 72.5
+offset_right = 139.0
+offset_bottom = 103.5
+grow_vertical = 2
+theme = ExtResource("16_gkmcc")
+text = "Round 1"
 
-[node name="NextRound" type="Button" parent="BracketUI" unique_id=1923508804]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -31.0
-offset_right = 50.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Next Round"
+[node name="Round2" type="Button" parent="BracketUI" unique_id=1868327086]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = 0.5
+offset_right = 139.0
+offset_bottom = 31.5
+grow_vertical = 2
+text = "Round 2"
+
+[node name="Round3" type="Button" parent="BracketUI" unique_id=826179059]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = -69.5
+offset_right = 139.0
+offset_bottom = -38.5
+grow_vertical = 2
+text = "Round 3"
 
 [node name="NewRun" type="Button" parent="BracketUI" unique_id=113510435]
 anchors_preset = 7
@@ -151,12 +179,11 @@ offset_bottom = 40.0
 
 [node name="PlayerIcon" type="TextureRect" parent="BracketUI/Icons" unique_id=1389734890]
 layout_mode = 0
-offset_left = 209.99997
-offset_top = 302.99997
-offset_right = 338.0
-offset_bottom = 430.99997
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("9_ouso4")
+offset_left = 229.0
+offset_top = 305.0
+offset_right = 236.00098
+offset_bottom = 312.00012
+texture = ExtResource("16_i7in8")
 
 [node name="PlayerPanel" type="TextureRect" parent="BracketUI" unique_id=1282599039]
 offset_left = -179.0
@@ -164,16 +191,60 @@ offset_top = -360.0
 offset_right = 237.0
 texture = ExtResource("17_necax")
 
+[node name="Label" type="Label" parent="BracketUI/PlayerPanel" unique_id=418507333]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 152.0
+offset_right = 233.0
+offset_bottom = 240.0
+theme_override_font_sizes/font_size = 56
+text = "YOU"
+
 [node name="OppPanel" type="TextureRect" parent="BracketUI" unique_id=510719301]
-offset_left = 188.0
+offset_left = 183.0
 offset_top = 360.0
-offset_right = 828.0
+offset_right = 823.0
 offset_bottom = 720.0
+
+[node name="OppPanelLabel" type="Label" parent="BracketUI/OppPanel" unique_id=1951654714]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 125.0
+offset_right = 653.0
+offset_bottom = 238.0
+theme_override_font_sizes/font_size = 40
+text = "THE
+MASON"
+horizontal_alignment = 1
+
+[node name="VS" type="Label" parent="BracketUI" unique_id=10602429]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.26666668, 0.39215687, 0.6784314, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "VS"
+horizontal_alignment = 1
 
 [node name="MatchUI" type="CanvasLayer" parent="." unique_id=1374032012]
 unique_name_in_owner = true
 visible = false
 script = ExtResource("8_b1x3f")
+
+[node name="TextureRect" type="TextureRect" parent="MatchUI" unique_id=881797639]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("19_i7in8")
 
 [node name="RPSChoices" type="VBoxContainer" parent="MatchUI" unique_id=1510214176]
 anchors_preset = 4
@@ -189,29 +260,17 @@ theme_override_constants/separation = 31
 [node name="Rock" type="TextureButton" parent="MatchUI/RPSChoices" unique_id=49206835]
 layout_mode = 2
 texture_normal = ExtResource("19_37hlw")
+texture_hover = ExtResource("20_62atk")
 
 [node name="Paper" type="TextureButton" parent="MatchUI/RPSChoices" unique_id=569776338]
 layout_mode = 2
 texture_normal = ExtResource("20_6llfj")
+texture_hover = ExtResource("22_i7in8")
 
 [node name="Scissors" type="TextureButton" parent="MatchUI/RPSChoices" unique_id=2902079]
 layout_mode = 2
 texture_normal = ExtResource("21_0bhws")
-
-[node name="Countdown" type="Label" parent="MatchUI" unique_id=2071726339]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "3"
+texture_hover = ExtResource("24_gkmcc")
 
 [node name="You" type="Label" parent="MatchUI" unique_id=1352104349]
 offset_left = 41.0
@@ -221,9 +280,9 @@ offset_bottom = 64.0
 text = "YOU"
 
 [node name="OpponentName" type="Label" parent="MatchUI" unique_id=958520170]
-offset_left = 502.0
+offset_left = 470.0
 offset_top = 293.0
-offset_right = 542.0
+offset_right = 510.0
 offset_bottom = 316.0
 
 [node name="ArmWrestle" type="TextureRect" parent="MatchUI" unique_id=361872314]
@@ -233,13 +292,28 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -96.0
-offset_top = -269.0
+offset_top = -293.0
 offset_right = 96.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(96, 240)
 mouse_filter = 2
 texture = ExtResource("19_r4lks")
+
+[node name="NewGame" type="Button" parent="MatchUI" unique_id=1145399356]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = 32.5
+offset_right = 72.0
+offset_bottom = 63.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "New Tournament"
 
 [node name="WinLose" type="Label" parent="MatchUI" unique_id=46360356]
 anchors_preset = 8
@@ -253,21 +327,9 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="NewGame" type="Button" parent="MatchUI" unique_id=1145399356]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = 32.5
-offset_right = 72.0
-offset_bottom = 63.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "New Tournament"
+theme_override_colors/font_outline_color = Color(0.26666668, 0.39215687, 0.6784314, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
 
 [node name="RPSHands" type="Control" parent="MatchUI" unique_id=863606412]
 layout_mode = 3
@@ -292,6 +354,7 @@ offset_right = 322.0
 offset_bottom = 72.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(320, 180)
 mouse_filter = 2
 theme_override_constants/separation = 136
 script = ExtResource("20_m4h2d")
@@ -310,6 +373,24 @@ size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("21_p8abn")
 flip_h = true
+
+[node name="Countdown" type="Label" parent="MatchUI" unique_id=2071726339]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 21.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.26666668, 0.39215687, 0.6784314, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 64
+text = "3"
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1506977136]
 unique_name_in_owner = true
@@ -399,7 +480,9 @@ step = 0.001
 value = 1.0
 
 [connection signal="pressed" from="MainMenu/MainMenuButtons/StartGame" to="MainMenu" method="_on_start_game_pressed"]
-[connection signal="pressed" from="BracketUI/NextRound" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/Round1" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/Round2" to="BracketUI" method="_on_button_pressed"]
+[connection signal="pressed" from="BracketUI/Round3" to="BracketUI" method="_on_button_pressed"]
 [connection signal="pressed" from="BracketUI/NewRun" to="BracketUI" method="_on_new_run_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Rock" to="MatchUI" method="_on_rock_pressed"]
 [connection signal="pressed" from="MatchUI/RPSChoices/Paper" to="MatchUI" method="_on_paper_pressed"]

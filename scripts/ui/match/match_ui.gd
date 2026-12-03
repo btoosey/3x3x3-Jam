@@ -30,7 +30,7 @@ func reset_match() -> void:
 	arm_wrestle.rotation_degrees = 0
 	rps_choices.show()
 	hands.hide()
-	opponent_name.text = bracket_ui.current_opponent.name
+	opponent_name.text = "The %s" % bracket_ui.current_opponent.name
 
 
 func win_match() -> void:
@@ -81,7 +81,7 @@ func start_round_countdown(p_choice: choice) -> void:
 	await get_tree().create_timer(0.6).timeout
 	arm_wrestle_turn()
 	hands.change_images(player_choice, opponent_choice)
-	countdown.text = "Knockout!"
+	countdown.text = "WRESTLE!"
 	await get_tree().create_timer(0.6).timeout
 	countdown.hide()
 	player_last_choice = p_choice
@@ -154,7 +154,7 @@ func update_arm_rotation() -> void:
 	var arm_rotate_tween := create_tween()
 	var rotation_angle := rotation + (score * -20)
 	rotation_angle = clamp(rotation_angle, -60, 60)
-	arm_rotate_tween.tween_property(arm_wrestle, "rotation_degrees", rotation_angle, 1.4)
+	arm_rotate_tween.tween_property(arm_wrestle, "rotation_degrees", rotation_angle, 1.4).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BOUNCE)
 	await arm_rotate_tween.finished
 
 func is_player_winner() -> bool:
