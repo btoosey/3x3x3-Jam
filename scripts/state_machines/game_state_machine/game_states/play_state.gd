@@ -10,3 +10,4 @@ func enter() -> void:
 
 func exit() -> void:
 	match_ui.hide()
+	match_ui.new_game.hide()
