@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="3x3x3 Jam"
+config/name="Rock, Paper, Wrestle!"
 run/main_scene="uid://o68vvm5373p4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icon/icon.svg"
@@ -29,6 +29,8 @@ PlayerProgress="*uid://h6smlmqp8utf"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
