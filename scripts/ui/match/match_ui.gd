@@ -3,7 +3,7 @@ extends CanvasLayer
 enum choice {ROCK, PAPER, SCISSORS}
 
 @onready var game_state_machine: GameStateMachine = $"../GameStateMachine"
-@onready var rps_choices: HBoxContainer = $RPSChoices
+@onready var rps_choices: VBoxContainer = $RPSChoices
 @onready var countdown: Label = $Countdown
 @onready var bracket_ui: CanvasLayer = %BracketUI
 @onready var opponent_name: Label = $OpponentName
@@ -24,6 +24,7 @@ func reset_match() -> void:
 	win_lose.hide()
 	arm_wrestle.rotation_degrees = 0
 	rps_choices.show()
+	hands.hide()
 	opponent_name.text = bracket_ui.current_opponent.name
 
 
