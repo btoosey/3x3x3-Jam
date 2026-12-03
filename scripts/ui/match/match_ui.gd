@@ -154,7 +154,7 @@ func update_arm_rotation() -> void:
 	var arm_rotate_tween := create_tween()
 	var rotation_angle := rotation + (score * -20)
 	rotation_angle = clamp(rotation_angle, -60, 60)
-	arm_rotate_tween.tween_property(arm_wrestle, "rotation_degrees", rotation_angle, 1.4)
+	arm_rotate_tween.tween_property(arm_wrestle, "rotation_degrees", rotation_angle, 1.4).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BOUNCE)
 	await arm_rotate_tween.finished
 
 func is_player_winner() -> bool:

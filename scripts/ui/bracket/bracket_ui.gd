@@ -14,6 +14,7 @@ var icon_position: int = 0
 var player_panel_home_position: Vector2
 var opp_panel_home_position: Vector2
 @onready var opp_panel_label: Label = $OppPanel/OppPanelLabel
+@onready var vs: Label = $VS
 
 const THE_CHEAT = preload("uid://begscl56ix4kt")
 
@@ -41,7 +42,9 @@ func _on_button_pressed() -> void:
 	await get_tree().create_timer(1.4).timeout
 	var player_tween := create_tween()
 	player_tween.tween_property(player_panel, "position", Vector2.ZERO, 0.2)
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(0.8).timeout
+	vs.show()
+	await get_tree().create_timer(0.8).timeout
 	var opp_tween := create_tween()
 	opp_tween.tween_property(opp_panel, "position", Vector2.ZERO, 0.2)
 	await get_tree().create_timer(1.5).timeout
@@ -51,6 +54,7 @@ func _on_button_pressed() -> void:
 func update_bracket_ui() -> void:
 	player_panel.position = player_panel_home_position
 	opp_panel.position = opp_panel_home_position
+	vs.hide()
 	if PlayerProgress.round_number == 0:
 		decide_opponent_order()
 

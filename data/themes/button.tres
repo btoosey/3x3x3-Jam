@@ -28,3 +28,4 @@ Button/styles/focus = null
 Button/styles/hover = ExtResource("1_tembx")
 Button/styles/normal = ExtResource("1_ffa44")
 Button/styles/pressed = null
+Panel/styles/panel = null
