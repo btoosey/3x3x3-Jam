@@ -22,9 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://byd2yuvfnucfo" path="res://assets/rps/icons/rock.png" id="19_37hlw"]
 [ext_resource type="Texture2D" uid="uid://c5b0ncpl1e52g" path="res://assets/arm_wrestle/arm.png" id="19_r4lks"]
 [ext_resource type="Texture2D" uid="uid://ckf3yw5uwbvcr" path="res://assets/rps/icons/paper.png" id="20_6llfj"]
+[ext_resource type="Texture2D" uid="uid://dlvtetly00il6" path="res://assets/rps/icons/rock_hovered.png" id="20_62atk"]
 [ext_resource type="Script" uid="uid://bnkcqks86xok0" path="res://scripts/ui/hands/hands.gd" id="20_m4h2d"]
 [ext_resource type="Texture2D" uid="uid://drovy01mrw0u4" path="res://assets/rps/icons/scissors.png" id="21_0bhws"]
 [ext_resource type="Texture2D" uid="uid://dj6q05osm6cfv" path="res://assets/rps/hands/rock.png" id="21_p8abn"]
+[ext_resource type="Texture2D" uid="uid://le4g2s6u2mlb" path="res://assets/rps/icons/paper_hovered.png" id="22_i7in8"]
+[ext_resource type="Texture2D" uid="uid://bebsdwgasgljj" path="res://assets/rps/icons/scissors_hovered.png" id="24_gkmcc"]
 
 [sub_resource type="Gradient" id="Gradient_ecg72"]
 colors = PackedColorArray(0.6127906, 0.4126015, 0.42459592, 1, 0.3760335, 0.4925661, 0.7094867, 1)
@@ -208,14 +211,17 @@ theme_override_constants/separation = 31
 [node name="Rock" type="TextureButton" parent="MatchUI/RPSChoices" unique_id=49206835]
 layout_mode = 2
 texture_normal = ExtResource("19_37hlw")
+texture_hover = ExtResource("20_62atk")
 
 [node name="Paper" type="TextureButton" parent="MatchUI/RPSChoices" unique_id=569776338]
 layout_mode = 2
 texture_normal = ExtResource("20_6llfj")
+texture_hover = ExtResource("22_i7in8")
 
 [node name="Scissors" type="TextureButton" parent="MatchUI/RPSChoices" unique_id=2902079]
 layout_mode = 2
 texture_normal = ExtResource("21_0bhws")
+texture_hover = ExtResource("24_gkmcc")
 
 [node name="Countdown" type="Label" parent="MatchUI" unique_id=2071726339]
 visible = false
@@ -252,8 +258,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -96.0
-offset_top = -269.0
+offset_top = -293.0
 offset_right = 96.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset = Vector2(96, 240)
@@ -311,6 +318,7 @@ offset_right = 322.0
 offset_bottom = 72.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(320, 180)
 mouse_filter = 2
 theme_override_constants/separation = 136
 script = ExtResource("20_m4h2d")
