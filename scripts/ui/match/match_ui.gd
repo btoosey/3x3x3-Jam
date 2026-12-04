@@ -13,6 +13,9 @@ enum choice {ROCK, PAPER, SCISSORS}
 @onready var win_lose: Label = $WinLose
 @onready var hands: HBoxContainer = $RPSHands/Hands
 @onready var new_game: Button = $NewGame
+@onready var hand_result: Label = $HandResult
+
+@export var countdown_sfx: AudioStream
 
 var player_choice: choice
 var player_last_choice = null
@@ -69,21 +72,26 @@ func _on_scissors_pressed() -> void:
 func start_round_countdown(p_choice: choice) -> void:
 	hands.change_images(0, 0)
 	hands.show()
+	SFXPlayer.play(countdown_sfx)
 	countdown.text = "3"
 	countdown.show()
 	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
+	SFXPlayer.play(countdown_sfx)
 	countdown.text = "2"
 	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
+	SFXPlayer.play(countdown_sfx)
 	countdown.text = "1"
 	hands.pulse()
 	await get_tree().create_timer(0.6).timeout
 	arm_wrestle_turn()
 	hands.change_images(player_choice, opponent_choice)
+	SFXPlayer.play(countdown_sfx)
 	countdown.text = "WRESTLE!"
 	await get_tree().create_timer(0.6).timeout
 	countdown.hide()
+	await get_tree().create_timer(1).timeout
 	player_last_choice = p_choice
 	await get_tree().create_timer(1).timeout
 	hands.hide()
@@ -94,6 +102,10 @@ func start_round_countdown(p_choice: choice) -> void:
 func arm_wrestle_turn() -> void:
 	determine_opponent_choice()
 	if is_draw():
+		hand_result.text = "Draw"
+		hand_result.show()
+		await get_tree().create_timer(1.6).timeout
+		hand_result.hide()
 		if bracket_ui.current_opponent.name == "Cheat":
 			change_score(-1)
 			score_modifier = 1
@@ -101,9 +113,17 @@ func arm_wrestle_turn() -> void:
 			score_modifier += 1
 			setup_next_round()
 	elif player_won():
+		hand_result.text = "Win"
+		hand_result.show()
+		await get_tree().create_timer(1.6).timeout
+		hand_result.hide()
 		change_score(1)
 		score_modifier = 1
 	else:
+		hand_result.text = "Lose"
+		hand_result.show()
+		await get_tree().create_timer(1.6).timeout
+		hand_result.hide()
 		change_score(-1)
 		score_modifier = 1
 
